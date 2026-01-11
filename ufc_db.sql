@@ -4,7 +4,7 @@ SELECT
     COUNT(*) as Total_Fights,
     ROUND(AVG("Favorite_Profit")::numeric, 2) as Avg_ROI_Favorite,
     ROUND(AVG("Underdog_Profit")::numeric, 2) as Avg_ROI_Underdog
-FROM fact_ufc_betting
+FROM fact_fact_market_pricing
 GROUP BY "WeightClass"
 HAVING COUNT(*) > 50
 ORDER BY Avg_ROI_Underdog DESC;
@@ -16,7 +16,7 @@ SELECT
     "Method_Simplified",
     COUNT(*) as Total_Fights,
     ROUND(AVG("Favorite_Profit")::numeric, 2) as Avg_ROI_Favorite
-FROM fact_ufc_betting
+FROM fact_market_pricing
 GROUP BY "Method_Simplified";
 
 -- ---------------------------------------------------------
@@ -26,7 +26,7 @@ SELECT
     "Method_Simplified",
     COUNT(*) as Total_Fights,
     ROUND(AVG("Underdog_Profit")::numeric, 2) as Avg_ROI_Underdog
-FROM fact_ufc_betting
+FROM fact_market_pricing
 GROUP BY "Method_Simplified"
 ORDER BY Total_Fights DESC;
 
@@ -47,7 +47,7 @@ SELECT
             ELSE -100 
         END
     )::numeric, 2) as ROI_Fav_by_KO
-FROM fact_ufc_betting
+FROM fact_market_pricing
 WHERE "RKOOdds" IS NOT NULL
 GROUP BY "WeightClass"
 HAVING COUNT(*) > 50
@@ -61,7 +61,7 @@ SELECT
     COUNT(*) as Total_Fights,
     ROUND(AVG("Favorite_Profit")::numeric, 2) as ROI_Favorite,
     ROUND(AVG("Underdog_Profit")::numeric, 2) as ROI_Underdog
-FROM fact_ufc_betting
+FROM fact_market_pricing
 GROUP BY "TitleBout"
 ORDER BY Total_Fights DESC;
 
@@ -72,7 +72,7 @@ SELECT
     "WeightClass",
     COUNT(*) as Total_Title_Fights,
     ROUND(AVG("Underdog_Profit")::numeric, 2) as ROI_Underdog_Champ
-FROM fact_ufc_betting
+FROM fact_market_pricing
 WHERE "TitleBout" = 'true'  -- Only look at Championship fights
 GROUP BY "WeightClass"
 ORDER BY ROI_Underdog_Champ DESC;
