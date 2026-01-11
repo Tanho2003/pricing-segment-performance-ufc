@@ -1,13 +1,4 @@
-# Ignore real env files
 .env
 .env.*
 *.env
-
-# BUT allow the example file
 !.env.example
-
-__pycache__/
-*.pyc
-.venv/
-.vscode/
-.DS_Store
