@@ -1,66 +1,95 @@
-\# Pricing \& Segment Performance Validation (UFC Market Data)
+# Pricing & Segment Performance Validation (UFC Market Data)
+
+## Overview
+This project performs a descriptive analysis of pricing and segment performance using UFC fight records and pre-event market pricing data. The objective is to evaluate how return distributions vary across segments such as weight class, finish method, and title vs. non-title bouts under a consistent stake model.
+
+This analysis is descriptive, not predictive, and is presented strictly for analytics portfolio purposes.
+
+---
+
+## Dataset
+- 6,528 fights (2010–2024)
+- 302 title bouts
+- Grain: 1 row per fight
+- Key dimensions: weight class, finish method, title bout flag, winner
+
+---
+
+## Stake Model & Metrics
+- profit = net profit per $100 stake
+- avg_profit_per_100 = mean profit across all fights in the segment
+- Metrics computed separately for favorites and underdogs
+
+---
+
+## Repo Structure
+pricing-segment-performance-ufc/
+├── src/
+├── sql/
+├── powerbi/
+├── assets/
+└── data/
 
 
+---
 
-\## Overview
+## Quickstart
 
-1 paragraph: what the project does + that it's descriptive, not predictive.
+1. Clone the repo
 
+git clone https://github.com/Tanho2003/pricing-segment-performance-ufc.git
 
+cd pricing-segment-performance-ufc
 
-\## Dataset
+2. Create virtual environment & install dependencies
+   
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
 
-\- 6,528 fights (2010–2024)
+3. Set environment variable
+    
+Create a file named `.env` in the project root:
 
-\- 302 title bouts
+DATABASE_URL=postgresql://postgres:Kendeptrai115$@localhost:5432/ufc_db
 
+4. Create schema
+   
+Run in psql or PgAdmin:
+\i sql/ufc_db.sql
 
+5. Run pipeline
 
-\## Stake Model \& Metrics
+python src/main.py
+python src/sql_push.py
 
-\- profit = net profit per $100 stake
+6. Open dashboard  
+Open `powerbi/dashboard_ufc.pbix` in Power BI Desktop.
 
-\- avg\_profit\_per\_100 = mean profit across segment
+---
 
+## Key Findings
+- Title bouts: Favorites show lower average returns than commonly assumed (avg ≈ -9.6 per $100 under the defined stake model).
+- Finish methods: Certain finish-method segments exhibit consistently negative average returns in this dataset.
+- Segment variation: Underdog performance varies significantly by weight class; some title-bout segments show positive average returns (e.g., Bantamweight, Lightweight, Women’s Bantamweight).
 
+---
 
-\## Repo Structure
+## Dashboard
+![Dashboard](assets/dashboard_screenshot.png)
 
-\- src/
+---
 
-\- sql/
+## Assumptions & Limitations
+- Descriptive analysis only (no predictive modeling).
+- Results depend on the chosen stake model and available pricing data.
+- Small segment sizes can be noisy and should be interpreted cautiously.
+- Dataset may contain reporting or labeling inconsistencies from source data.
 
-\- powerbi/
+---
 
-\- assets/
-
-\- data/
-
-
-
-\## Quickstart
-
-Exact commands to run.
-
-
-
-\## Key Findings
-
-3 bullets, with numbers.
-
-
-
-\## Dashboard
-
-!\[Dashboard](assets/dashboard\_screenshot.png)
-
-
-
-\## Assumptions \& Limitations
-
-\- descriptive only
-
-\- small samples can be noisy
-
-
-
+## Author
+Tan Ho  
+Data Science & Business Analytics @ UIC  
+LinkedIn: https://www.linkedin.com/in/tan-ho-a85020267/  
+GitHub: https://github.com/Tanho2003
